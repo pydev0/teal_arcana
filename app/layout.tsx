@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Cinzel, Cinzel_Decorative } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { BackgroundSymbols } from "@/components/BackgroundSymbols";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import "./globals.css";
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollProgress />
         <BackgroundSymbols />
         {children}
+        <Analytics />
       </body>
     </html>
   );
