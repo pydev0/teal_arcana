@@ -5,7 +5,7 @@ import { motion, useInView } from "framer-motion";
 import QRCode from "react-qr-code";
 import { ScrollReveal } from "./ScrollReveal";
 
-const WHATSAPP_NUMBER = "447907451315";
+export const WHATSAPP_NUMBER = "447907451315";
 const WHATSAPP_MESSAGE = "Hi! I'd like to book a tarot reading with Teal Arcana 🔮";
 const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 

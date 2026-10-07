@@ -1,16 +1,18 @@
 "use client";
 
-const event = {
-  name: "Ye Olde Talbot Tarot Night",
-  date: "26th August",
-  note: "Message to book a slot",
-};
+import { useUpcomingEvents } from "@/lib/events";
 
-const entry = `${event.name} — ${event.date} — ${event.note}`;
 const divider = " ✦ ";
-const repeated = Array.from({ length: 12 }, () => entry);
 
 export default function EventBanner() {
+  const upcoming = useUpcomingEvents();
+
+  if (upcoming && upcoming.length === 0) return null;
+
+  const entries = (upcoming ?? []).map(
+    (e) => `${e.title} at ${e.venue}, ${e.location} — ${e.displayDate} — ${e.time} — ${e.note}`
+  );
+  const repeated = Array.from({ length: Math.ceil(6 / Math.max(entries.length, 1)) }, () => entries).flat();
   const doubled = [...repeated, ...repeated];
 
   return (
@@ -22,6 +24,7 @@ export default function EventBanner() {
         borderTop: "1px solid rgba(11,191,187,0.15)",
         borderBottom: "1px solid rgba(11,191,187,0.15)",
         padding: "0.65rem 0",
+        minHeight: "calc(0.95rem * 1.75 + 1.3rem)",
         WebkitMaskImage:
           "linear-gradient(to right, transparent, black 8%, black 92%, transparent)",
         maskImage:
@@ -34,7 +37,7 @@ export default function EventBanner() {
           display: "flex",
           width: "max-content",
           gap: 0,
-          animationDuration: "60s",
+          animationDuration: "75s",
         }}
       >
         {doubled.map((text, i) => (

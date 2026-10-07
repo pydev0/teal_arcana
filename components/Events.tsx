@@ -2,18 +2,12 @@
 
 import Image from "next/image";
 import { ScrollReveal } from "./ScrollReveal";
-
-const landscapePhotos = [
-  { src: "/events/event1.jpeg", width: 1600, height: 1200 },
-  { src: "/events/event2.jpeg", width: 1600, height: 1200 },
-];
-
-const portraitPhotos = [
-  { src: "/events/event3.jpeg", width: 738, height: 1600 },
-  { src: "/events/event4.jpeg", width: 738, height: 1600 },
-];
+import { useUpcomingEvents } from "@/lib/events";
+import { WHATSAPP_NUMBER } from "./WhatsAppQR";
 
 export default function Events() {
+  const upcoming = useUpcomingEvents();
+
   return (
     <section id="events" className="relative py-20 overflow-hidden section-backdrop">
       {/* Background orb */}
@@ -52,13 +46,13 @@ export default function Events() {
               textTransform: "uppercase",
             }}
           >
-            Upcoming Event
+            Upcoming Events
           </span>
           <div style={{ height: 1, width: 30, background: "var(--teal)", opacity: 0.5 }} />
         </ScrollReveal>
 
         {/* Heading */}
-        <ScrollReveal delay={0.1} style={{ textAlign: "center", marginBottom: "1rem" }}>
+        <ScrollReveal delay={0.1} style={{ textAlign: "center", marginBottom: "2.5rem" }}>
           <h2
             className="font-display"
             style={{
@@ -68,21 +62,22 @@ export default function Events() {
             }}
           >
             Ye Olde Talbot{" "}
-            <span className="gradient-text">Tarot Night</span>
+            <span className="gradient-text">Tarot Nights</span>
           </h2>
         </ScrollReveal>
 
-        {/* Details */}
-        <ScrollReveal delay={0.15} style={{ textAlign: "center", marginBottom: "2.5rem" }}>
-          <p style={{ color: "var(--gold)", fontSize: "1.05rem", letterSpacing: "0.05em" }}>
-            26th August &nbsp;·&nbsp; Message to book a slot
-          </p>
-        </ScrollReveal>
+        {upcoming && upcoming.length === 0 && (
+          <ScrollReveal delay={0.15} style={{ textAlign: "center" }}>
+            <p style={{ color: "var(--gold)", fontSize: "1.05rem", letterSpacing: "0.05em" }}>
+              New dates coming soon &nbsp;·&nbsp; Message to ask
+            </p>
+          </ScrollReveal>
+        )}
 
-        {/* Landscape photos row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-          {landscapePhotos.map((photo, i) => (
-            <ScrollReveal key={photo.src} delay={0.1 + i * 0.08}>
+        {/* Event posters */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-[900px] mx-auto">
+          {upcoming?.map((event, i) => (
+            <ScrollReveal key={event.id} delay={0.15 + i * 0.08}>
               <div
                 style={{
                   borderRadius: 12,
@@ -91,41 +86,42 @@ export default function Events() {
                 }}
               >
                 <Image
-                  src={photo.src}
-                  alt={`Ye Olde Talbot Tarot Night photo ${i + 1}`}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes="(max-width: 640px) 100vw, 50vw"
+                  src={event.poster.src}
+                  alt={`Poster for ${event.title} at ${event.venue}, ${event.location} — ${event.displayDate}, ${event.time}`}
+                  width={event.poster.width}
+                  height={event.poster.height}
+                  sizes="(max-width: 640px) 100vw, 450px"
                   style={{ width: "100%", height: "auto", display: "block" }}
                 />
+              </div>
+              <div style={{ textAlign: "center", marginTop: "1.25rem" }}>
+                <p style={{ color: "var(--gold)", fontSize: "1.05rem", letterSpacing: "0.05em" }}>
+                  {event.displayDate}
+                </p>
+                <p style={{ opacity: 0.8, fontSize: "0.95rem", marginTop: "0.35rem" }}>
+                  {event.time} &nbsp;·&nbsp; {event.venue}, {event.location}
+                </p>
               </div>
             </ScrollReveal>
           ))}
         </div>
 
-        {/* Portrait photos row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-[700px] mx-auto">
-          {portraitPhotos.map((photo, i) => (
-            <ScrollReveal key={photo.src} delay={0.2 + i * 0.08}>
-              <div
-                style={{
-                  borderRadius: 12,
-                  overflow: "hidden",
-                  border: "1px solid rgba(255,255,255,0.1)",
-                }}
-              >
-                <Image
-                  src={photo.src}
-                  alt={`Ye Olde Talbot Tarot Night photo ${i + 3}`}
-                  width={photo.width}
-                  height={photo.height}
-                  sizes="(max-width: 640px) 50vw, 350px"
-                  style={{ width: "100%", height: "auto", display: "block" }}
-                />
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
+        {upcoming && upcoming.length > 0 && (
+          <ScrollReveal delay={0.3} style={{ textAlign: "center", marginTop: "2.5rem" }}>
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                `Hi! I'd like to book a slot at the Tarot Night at Ye Olde Talbot (${upcoming
+                  .map((e) => e.displayDate)
+                  .join(" or ")}) 🔮`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-teal inline-block"
+            >
+              Message to book
+            </a>
+          </ScrollReveal>
+        )}
       </div>
     </section>
   );
