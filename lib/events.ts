@@ -11,6 +11,8 @@ export interface TarotEvent {
   location: string;
   displayDate: string;
   time: string;
+  /** Optional extra line, e.g. ticket price and what's included. */
+  details?: string;
   note: string;
   poster: { src: string; width: number; height: number };
 }
@@ -18,26 +20,27 @@ export interface TarotEvent {
 // Add, edit or remove events here — the banner and events section both read this list.
 export const events: TarotEvent[] = [
   {
-    id: "talbot-2026-10-14",
-    date: "2026-10-14",
+    id: "three-tuns-2026-12-01",
+    date: "2026-12-01",
     title: "Tarot Night",
-    venue: "Ye Olde Talbot",
-    location: "Market Place, Uttoxeter",
-    displayDate: "Wednesday 14th October 2026",
+    venue: "The Three Tuns",
+    location: "Cheadle Road, Uttoxeter",
+    displayDate: "Tuesday 1st December 2026",
     time: "5pm onwards, earlier requests from 4pm",
     note: "Message to book",
-    poster: { src: "/events/tarot14.jpeg", width: 1080, height: 1501 },
+    poster: { src: "/events/tarot1dec.jpeg", width: 960, height: 1600 },
   },
   {
-    id: "talbot-2026-11-12",
-    date: "2026-11-12",
-    title: "Tarot Night",
-    venue: "Ye Olde Talbot",
-    location: "Market Place, Uttoxeter",
-    displayDate: "Thursday 12th November 2026",
-    time: "5pm onwards, earlier requests from 4pm",
+    id: "golf-club-2026-12-05",
+    date: "2026-12-05",
+    title: "Tapas & Tarot Night",
+    venue: "Uttoxeter Golf Club",
+    location: "Wood Lane, Uttoxeter",
+    displayDate: "Saturday 5th December 2026",
+    time: "7pm",
+    details: "£20 a ticket, includes a welcome Prosecco, a tarot talk and readings around the tables",
     note: "Message to book",
-    poster: { src: "/events/tarot12.jpeg", width: 1200, height: 1600 },
+    poster: { src: "/events/tarot5dec.jpeg", width: 1200, height: 1600 },
   },
 ];
 

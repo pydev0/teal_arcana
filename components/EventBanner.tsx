@@ -10,7 +10,10 @@ export default function EventBanner() {
   if (upcoming && upcoming.length === 0) return null;
 
   const entries = (upcoming ?? []).map(
-    (e) => `${e.title} at ${e.venue}, ${e.location} — ${e.displayDate} — ${e.time} — ${e.note}`
+    (e) =>
+      [`${e.title} at ${e.venue}, ${e.location}`, e.displayDate, e.time, e.details, e.note]
+        .filter(Boolean)
+        .join(" — ")
   );
   const repeated = Array.from({ length: Math.ceil(6 / Math.max(entries.length, 1)) }, () => entries).flat();
   const doubled = [...repeated, ...repeated];

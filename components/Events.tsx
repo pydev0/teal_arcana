@@ -61,7 +61,7 @@ export default function Events() {
               lineHeight: 1.1,
             }}
           >
-            Ye Olde Talbot{" "}
+            Uttoxeter{" "}
             <span className="gradient-text">Tarot Nights</span>
           </h2>
         </ScrollReveal>
@@ -87,7 +87,7 @@ export default function Events() {
               >
                 <Image
                   src={event.poster.src}
-                  alt={`Poster for ${event.title} at ${event.venue}, ${event.location} — ${event.displayDate}, ${event.time}`}
+                  alt={`Poster for ${event.title} at ${event.venue}, ${event.location} — ${event.displayDate}, ${event.time}${event.details ? ` — ${event.details}` : ""}`}
                   width={event.poster.width}
                   height={event.poster.height}
                   sizes="(max-width: 640px) 100vw, 450px"
@@ -101,6 +101,11 @@ export default function Events() {
                 <p style={{ opacity: 0.8, fontSize: "0.95rem", marginTop: "0.35rem" }}>
                   {event.time} &nbsp;·&nbsp; {event.venue}, {event.location}
                 </p>
+                {event.details && (
+                  <p style={{ opacity: 0.8, fontSize: "0.95rem", marginTop: "0.35rem" }}>
+                    {event.details}
+                  </p>
+                )}
               </div>
             </ScrollReveal>
           ))}
@@ -110,9 +115,9 @@ export default function Events() {
           <ScrollReveal delay={0.3} style={{ textAlign: "center", marginTop: "2.5rem" }}>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                `Hi! I'd like to book a slot at the Tarot Night at Ye Olde Talbot (${upcoming
-                  .map((e) => e.displayDate)
-                  .join(" or ")}) 🔮`
+                `Hi! I'd like to book for the ${upcoming
+                  .map((e) => `${e.title} at ${e.venue} (${e.displayDate})`)
+                  .join(" or ")} 🔮`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
